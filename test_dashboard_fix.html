@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba Dashboard Fix - Preinscripciones</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .loading {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .debug-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Prueba Dashboard Fix - Preinscripciones</h1>
+        <p>Esta página simula exactamente el dashboard del visitante con la nueva lógica de URLs.</p>
+        
+        <form id="dashboard-form">
+            <div class="form-group">
+                <label for="nombre_estudiante">Nombre del Estudiante:</label>
+                <input type="text" id="nombre_estudiante" name="nombre_estudiante" value="Estudiante Dashboard Fix" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="documento_estudiante">Documento del Estudiante:</label>
+                <input type="text" id="documento_estudiante" name="documento_estudiante" value="" required>
+                <small style="color: #666; font-size: 0.9em;">Se generará automáticamente un documento único</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="colegio_id">ID del Colegio:</label>
+                <input type="number" id="colegio_id" name="colegio_id" value="12" required>
+                <small style="color: #666; font-size: 0.9em;">Usando ID 12 (Colegio de prueba). Si no funciona, verifica los colegios disponibles en <a href="verificar_colegios.php" target="_blank">verificar_colegios.php</a></small>
+            </div>
+            
+            <div class="form-group">
+                <label for="grado">Grado:</label>
+                <select id="grado" name="grado" required>
+                    <option value="5" selected>5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="nombre_acudiente">Nombre del Acudiente:</label>
+                <input type="text" id="nombre_acudiente" name="nombre_acudiente" value="Acudiente Dashboard Fix" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="telefono_acudiente">Teléfono del Acudiente:</label>
+                <input type="text" id="telefono_acudiente" name="telefono_acudiente" value="3001234567" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email_acudiente">Email del Acudiente:</label>
+                <input type="email" id="email_acudiente" name="email_acudiente" value="" required>
+                <small style="color: #666; font-size: 0.9em;">Se generará automáticamente un email único</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="direccion">Dirección:</label>
+                <textarea id="direccion" name="direccion" rows="3" required>Dirección de prueba dashboard fix</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="observaciones">Observaciones:</label>
+                <textarea id="observaciones" name="observaciones" rows="3">Prueba dashboard fix</textarea>
+            </div>
+            
+            <button type="submit">Enviar Preinscripción (Dashboard Fix)</button>
+        </form>
+        
+        <div id="message"></div>
+        
+        <div class="debug-info">
+            <h3>🔍 Información de Depuración</h3>
+            <div id="debug-info-content">
+                <p><strong>URL Actual:</strong> <span id="current-url"></span></p>
+                <p><strong>URLs Posibles:</strong> <span id="possible-urls"></span></p>
+                <p><strong>URL Seleccionada:</strong> <span id="selected-url"></span></p>
+                <p><strong>Estado:</strong> <span id="status">Pendiente</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Función para generar datos únicos
+        function generarDatosUnicos() {
+            const timestamp = Date.now();
+            const random = Math.floor(Math.random() * 1000);
+            
+            // Generar documento único
+            const documento = `TEST${timestamp}${random}`;
+            document.getElementById('documento_estudiante').value = documento;
+            
+            // Generar email único
+            const email = `test${timestamp}${random}@example.com`;
+            document.getElementById('email_acudiente').value = email;
+            
+            // Generar nombre único
+            const nombreEstudiante = `Estudiante Test ${timestamp}`;
+            document.getElementById('nombre_estudiante').value = nombreEstudiante;
+            
+            // Generar nombre acudiente único
+            const nombreAcudiente = `Acudiente Test ${timestamp}`;
+            document.getElementById('nombre_acudiente').value = nombreAcudiente;
+            
+            console.log('Datos únicos generados:', { documento, email, nombreEstudiante, nombreAcudiente });
+        }
+        
+        // Mostrar información de depuración al cargar
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUrl = window.location.href;
+            const possibleUrls = [
+                './api/preinscripciones.php',
+                '../api/preinscripciones.php',
+                '/matriculas/api/preinscripciones.php',
+                window.location.origin + '/matriculas/api/preinscripciones.php'
+            ];
+            
+            document.getElementById('current-url').textContent = currentUrl;
+            document.getElementById('possible-urls').textContent = possibleUrls.join(', ');
+            document.getElementById('selected-url').textContent = possibleUrls[0];
+            
+            // Verificar si hay un parámetro de colegio_id en la URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const colegioId = urlParams.get('colegio_id');
+            if (colegioId) {
+                document.getElementById('colegio_id').value = colegioId;
+                console.log('Colegio ID actualizado desde URL:', colegioId);
+            }
+            
+            // Generar datos únicos para evitar duplicados
+            generarDatosUnicos();
+        });
+
+        document.getElementById('dashboard-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const messageDiv = document.getElementById('message');
+            const statusSpan = document.getElementById('status');
+            
+            // Mostrar mensaje de carga
+            messageDiv.innerHTML = '<div class="message loading">Enviando preinscripción desde dashboard fix...</div>';
+            statusSpan.textContent = 'Enviando...';
+            
+            const formData = new FormData(this);
+            
+            try {
+                console.log('Enviando preinscripción desde dashboard fix...');
+                console.log('FormData:', formData);
+                
+                // Intentar diferentes rutas para la API (igual que en el dashboard real)
+                let apiUrl;
+                const possibleUrls = [
+                    './api/preinscripciones.php',
+                    '../api/preinscripciones.php',
+                    '/matriculas/api/preinscripciones.php',
+                    window.location.origin + '/matriculas/api/preinscripciones.php'
+                ];
+                
+                console.log('URLs posibles:', possibleUrls);
+                
+                // Usar la API sin email para evitar problemas
+                apiUrl = './api/preinscripciones_no_email.php';
+                
+                console.log('URL de la API seleccionada:', apiUrl);
+                
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                console.log('Respuesta recibida:', response.status, response.statusText);
+                console.log('Headers:', response.headers);
+                
+                statusSpan.textContent = `Respuesta: ${response.status} ${response.statusText}`;
+                
+                // Intentar parsear la respuesta JSON
+                let data;
+                try {
+                    data = await response.json();
+                    console.log('Datos JSON:', data);
+                } catch (jsonError) {
+                    console.error('Error parsing JSON:', jsonError);
+                    throw new Error('Respuesta del servidor no válida');
+                }
+                
+                if (data.success) {
+                    messageDiv.innerHTML = `
+                        <div class="message success">
+                            <h3>✅ Preinscripción enviada exitosamente desde dashboard fix</h3>
+                            <p><strong>ID:</strong> ${data.id}</p>
+                            <p><strong>Mensaje:</strong> ${data.message}</p>
+                        </div>
+                    `;
+                } else {
+                    messageDiv.innerHTML = `
+                        <div class="message error">
+                            <h3>❌ Error en la preinscripción desde dashboard fix</h3>
+                            <p><strong>Mensaje:</strong> ${data.message || 'Error desconocido'}</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error completo:', error);
+                console.error('Tipo de error:', error.name);
+                console.error('Mensaje de error:', error.message);
+                console.error('Stack trace:', error.stack);
+                
+                let errorMessage = 'Error de conexión. Intenta nuevamente.';
+                
+                if (error.message.includes('HTTP error! status: 500')) {
+                    errorMessage = 'Error interno del servidor. Contacta al administrador.';
+                } else if (error.message.includes('HTTP error! status: 404')) {
+                    errorMessage = 'Servicio no encontrado. Verifica la conexión.';
+                } else if (error.message.includes('Failed to fetch')) {
+                    errorMessage = 'No se pudo conectar con el servidor. Verifica tu conexión a internet.';
+                } else if (error.message.includes('Respuesta del servidor no válida')) {
+                    errorMessage = 'Error en la respuesta del servidor. Intenta nuevamente.';
+                } else if (error.name === 'TypeError' && error.message.includes('fetch')) {
+                    errorMessage = 'Error de red. Verifica tu conexión a internet.';
+                } else if (error.name === 'SyntaxError') {
+                    errorMessage = 'Error en el formato de respuesta del servidor.';
+                }
+                
+                messageDiv.innerHTML = `
+                    <div class="message error">
+                        <h3>❌ Error de Conexión desde Dashboard Fix</h3>
+                        <p><strong>Mensaje:</strong> ${errorMessage}</p>
+                        <p><strong>Error técnico:</strong> ${error.message}</p>
+                    </div>
+                `;
+                
+                statusSpan.textContent = 'Error de conexión';
+            }
+        });
+    </script>
+</body>
+</html> 

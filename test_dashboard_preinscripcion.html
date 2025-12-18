@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba Preinscripción Dashboard Visitante</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .loading {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Prueba de Preinscripción - Dashboard Visitante</h1>
+        <p>Esta página simula el formulario del dashboard del visitante para diagnosticar problemas.</p>
+        
+        <form id="test-dashboard-form">
+            <div class="form-group">
+                <label for="nombre_estudiante">Nombre del Estudiante:</label>
+                <input type="text" id="nombre_estudiante" name="nombre_estudiante" value="Estudiante Dashboard Test" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="documento_estudiante">Documento del Estudiante:</label>
+                <input type="text" id="documento_estudiante" name="documento_estudiante" value="987654321" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="colegio_id">ID del Colegio:</label>
+                <input type="number" id="colegio_id" name="colegio_id" value="12" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="grado">Grado:</label>
+                <select id="grado" name="grado" required>
+                    <option value="5" selected>5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="nombre_acudiente">Nombre del Acudiente:</label>
+                <input type="text" id="nombre_acudiente" name="nombre_acudiente" value="Acudiente Dashboard Test" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="telefono_acudiente">Teléfono del Acudiente:</label>
+                <input type="text" id="telefono_acudiente" name="telefono_acudiente" value="3009876543" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email_acudiente">Email del Acudiente:</label>
+                <input type="email" id="email_acudiente" name="email_acudiente" value="dashboard@example.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="direccion">Dirección:</label>
+                <textarea id="direccion" name="direccion" rows="3" required>Dirección de prueba desde dashboard</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="observaciones">Observaciones:</label>
+                <textarea id="observaciones" name="observaciones" rows="3">Prueba desde dashboard de visitante</textarea>
+            </div>
+            
+            <button type="submit">Enviar Preinscripción (Dashboard)</button>
+        </form>
+        
+        <div id="message"></div>
+        
+        <div style="margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 5px;">
+            <h3>Información de Depuración</h3>
+            <p><strong>URL de la API:</strong> <span id="api-url">./api/preinscripciones.php</span></p>
+            <p><strong>Estado de la conexión:</strong> <span id="connection-status">Pendiente</span></p>
+            <div id="debug-info"></div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('test-dashboard-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const messageDiv = document.getElementById('message');
+            const debugDiv = document.getElementById('debug-info');
+            const statusSpan = document.getElementById('connection-status');
+            
+            // Mostrar mensaje de carga
+            messageDiv.innerHTML = '<div class="message loading">Enviando preinscripción desde dashboard...</div>';
+            statusSpan.textContent = 'Enviando...';
+            debugDiv.innerHTML = '';
+            
+            const formData = new FormData(this);
+            
+            try {
+                console.log('Enviando preinscripción desde dashboard...');
+                console.log('FormData:', formData);
+                
+                const apiUrl = './api/preinscripciones.php';
+                console.log('URL de la API:', apiUrl);
+                
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                console.log('Respuesta recibida:', response.status, response.statusText);
+                console.log('Headers:', response.headers);
+                
+                statusSpan.textContent = `Respuesta: ${response.status} ${response.statusText}`;
+                
+                // Intentar parsear la respuesta JSON
+                let data;
+                try {
+                    data = await response.json();
+                    console.log('Datos JSON:', data);
+                } catch (jsonError) {
+                    console.error('Error parsing JSON:', jsonError);
+                    throw new Error('Respuesta del servidor no válida');
+                }
+                
+                if (data.success) {
+                    messageDiv.innerHTML = `
+                        <div class="message success">
+                            <h3>✅ Preinscripción enviada exitosamente desde dashboard</h3>
+                            <p><strong>ID:</strong> ${data.id}</p>
+                            <p><strong>Mensaje:</strong> ${data.message}</p>
+                        </div>
+                    `;
+                    
+                    // Mostrar información de depuración
+                    debugDiv.innerHTML = `
+                        <p><strong>Respuesta completa:</strong></p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                } else {
+                    messageDiv.innerHTML = `
+                        <div class="message error">
+                            <h3>❌ Error en la preinscripción desde dashboard</h3>
+                            <p><strong>Mensaje:</strong> ${data.message || 'Error desconocido'}</p>
+                        </div>
+                    `;
+                    
+                    debugDiv.innerHTML = `
+                        <p><strong>Error completo:</strong></p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error completo:', error);
+                console.error('Tipo de error:', error.name);
+                console.error('Mensaje de error:', error.message);
+                console.error('Stack trace:', error.stack);
+                
+                let errorMessage = 'Error de conexión. Intenta nuevamente.';
+                
+                if (error.message.includes('HTTP error! status: 500')) {
+                    errorMessage = 'Error interno del servidor. Contacta al administrador.';
+                } else if (error.message.includes('HTTP error! status: 404')) {
+                    errorMessage = 'Servicio no encontrado. Verifica la conexión.';
+                } else if (error.message.includes('Failed to fetch')) {
+                    errorMessage = 'No se pudo conectar con el servidor. Verifica tu conexión a internet.';
+                } else if (error.message.includes('Respuesta del servidor no válida')) {
+                    errorMessage = 'Error en la respuesta del servidor. Intenta nuevamente.';
+                } else if (error.name === 'TypeError' && error.message.includes('fetch')) {
+                    errorMessage = 'Error de red. Verifica tu conexión a internet.';
+                } else if (error.name === 'SyntaxError') {
+                    errorMessage = 'Error en el formato de respuesta del servidor.';
+                }
+                
+                messageDiv.innerHTML = `
+                    <div class="message error">
+                        <h3>❌ Error de Conexión desde Dashboard</h3>
+                        <p><strong>Mensaje:</strong> ${errorMessage}</p>
+                        <p><strong>Error técnico:</strong> ${error.message}</p>
+                    </div>
+                `;
+                
+                statusSpan.textContent = 'Error de conexión';
+                debugDiv.innerHTML = `
+                    <p><strong>Error completo:</strong></p>
+                    <pre>${error.stack}</pre>
+                `;
+            }
+        });
+    </script>
+</body>
+</html> 

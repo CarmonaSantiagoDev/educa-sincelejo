@@ -1,0 +1,16 @@
+{
+    "name": "matriculas-sincelejo/email-system",
+    "description": "Sistema de matrículas con recuperación de contraseñas por email",
+    "type": "project",
+    "require": {
+        "phpmailer/phpmailer": "^6.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+} 

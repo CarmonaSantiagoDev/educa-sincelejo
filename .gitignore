@@ -1,0 +1,97 @@
+# Configuración local
+.env
+.env.local
+.env.*.local
+config/database_local.php
+config/smtp_local.php
+
+# Dependencias de Composer
+vendor/
+composer.lock
+
+# Logs y archivos temporales
+*.log
+logs/
+tmp/
+temp/
+
+# Uploads y archivos generados por usuarios
+uploads/*
+!uploads/.gitkeep
+files/*
+!files/.gitkeep
+
+# Caché
+cache/
+.cache/
+
+# IDE y editores
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Bases de datos locales
+*.sqlite
+*.sqlite3
+*.db
+
+# PHP
+.php-version
+.env.php
+
+# Node (si usa frontend build)
+node_modules/
+package-lock.json
+yarn.lock
+dist/
+.parcel-cache/
+
+# Tests
+coverage/
+.phpunit.result.cache
+phpstan.baseline.neon
+
+# Archivos de sistema
+Thumbs.db
+.directory
+
+# Backups
+*.bak
+*.backup
+*~
+
+# Configuración específica de servidor
+.htaccess.local
+php.ini.local
+
+# Archivos de seguridad
+config/private_key*
+config/public_key*
+.git-credentials
+
+# IDE específico
+.vscode/settings.json
+.vscode/launch.json
+
+# Archivos de testing local
+test_*.php
+debug_*.php
+
+# Directorio de uploads temporal
+uploads/temp/
+
+# Archivos de sesión PHP
+session/
+
+# Socket y archivos Unix
+*.sock
+
+# Archivos de compilación
+*.o
+*.exe
+*.out
