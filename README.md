@@ -1,19 +1,19 @@
 # Educa Sincelejo - Sistema de Matrículas
 
-## 📚 Descripción
+##  Descripción
 
 Educa Sincelejo es una plataforma web completa para la gestión de matrículas escolares en la ciudad de Sincelejo, Sucre. El sistema permite a los padres de familia buscar, consultar y realizar pre-inscripciones en diferentes colegios de la región, mientras que los administradores pueden gestionar toda la información de los colegios, cupos y pre-inscripciones.
 
-## ✨ Características Principales
+##  Características Principales
 
-### 🏠 Página Principal
+###  Página Principal
 - **Búsqueda de Colegios**: Filtros por etapa educativa, ubicación y características
 - **Colegios Destacados**: Sistema de destacados para mostrar colegios prioritarios
 - **Información Detallada**: Cupos disponibles, costos, fechas de inscripción
 - **Modal de Cupos**: Consulta en tiempo real de disponibilidad por grado
 - **Diseño Responsivo**: Optimizado para dispositivos móviles y desktop
 
-### 👤 Portal de Visitantes
+###  Portal de Visitantes
 - **Registro de Usuarios**: Sistema de registro con validación de email
 - **Inicio de Sesión**: Autenticación segura con recuperación de contraseñas
 - **Dashboard Personalizado**: 
@@ -23,7 +23,7 @@ Educa Sincelejo es una plataforma web completa para la gestión de matrículas e
   - Chatbot integrado para asistencia
 - **Pre-inscripciones**: Proceso completo de solicitud de cupos
 
-### 🔧 Panel de Administración
+###  Panel de Administración
 - **Gestión de Colegios**: CRUD completo con imágenes y información detallada
 - **Gestión de Cupos**: Control de disponibilidad por etapa y grado
 - **Fechas de Inscripción**: Configuración de períodos de inscripción
@@ -32,7 +32,7 @@ Educa Sincelejo es una plataforma web completa para la gestión de matrículas e
 - **Reportes**: Estadísticas y reportes del sistema
 - **Chatbot**: Configuración del asistente virtual
 
-## 🛠️ Tecnologías Utilizadas
+##  Tecnologías Utilizadas
 
 - **Backend**: PHP 7.4+
 - **Base de Datos**: MySQL/MariaDB
@@ -70,7 +70,7 @@ matriculas/
 └── dashboard_visitante_*.php # Dashboards de visitantes
 ```
 
-## 🚀 Instalación
+##  Instalación
 
 ### Requisitos Previos
 - PHP 7.4 o superior
@@ -104,7 +104,7 @@ matriculas/
    - Editar `config/config_email_smtp.php` con credenciales de Gmail
    - Para desarrollo, usar `configurar_gmail_smtp.php`
 
-## 🔧 Configuración
+##  Configuración
 
 ### Base de Datos
 Editar `config/database.php`:
@@ -124,7 +124,7 @@ define('SMTP_USER', 'tu_email@gmail.com');
 define('SMTP_PASS', 'tu_password_app');
 ```
 
-## 👥 Usuarios por Defecto
+##  Usuarios por Defecto
 
 ### Super Administrador
 - **Email**: admin@educasincelejo.com
@@ -134,12 +134,12 @@ define('SMTP_PASS', 'tu_password_app');
 - **Email**: test@example.com
 - **Password**: test123
 
-## 📊 Funcionalidades Detalladas
+##  Funcionalidades Detalladas
 
 ### Sistema de Colegios Destacados
 - Los colegios marcados como "destacados" aparecen en la página principal
 - Configurable desde el panel de administración
-- Indicadores visuales con estrellas ⭐
+- Indicadores visuales con estrellas 
 
 ### Gestión de Cupos
 - Control por etapa educativa (Preescolar, Primaria, Secundaria)
@@ -158,7 +158,7 @@ define('SMTP_PASS', 'tu_password_app');
 - Respuestas automáticas a preguntas frecuentes
 - Configurable desde el panel admin
 
-## 🔒 Seguridad
+##  Seguridad
 
 - **Autenticación**: Sistema de login seguro
 - **Recuperación de contraseñas**: Vía email con tokens temporales
@@ -166,41 +166,41 @@ define('SMTP_PASS', 'tu_password_app');
 - **Sesiones**: Gestión segura de sesiones de usuario
 - **Permisos**: Control de acceso por roles
 
-## 📱 Responsive Design
+##  Responsive Design
 
 El sistema está completamente optimizado para:
 - **Desktop**: Pantallas grandes y medianas
 - **Tablet**: Dispositivos táctiles medianos
 - **Mobile**: Smartphones y dispositivos pequeños
 
-## 🎨 Temas y Estilos
+##  Temas y Estilos
 
 - **Modo Claro/Oscuro**: Soporte para ambos temas
 - **Colores**: Paleta profesional con amarillo dorado (#fbbf24)
 - **Tipografía**: Inter (Google Fonts)
 - **Iconos**: Font Awesome 6.0
 
-## 📧 Sistema de Emails
+##  Sistema de Emails
 
 - **PHPMailer**: Librería robusta para envío de emails
 - **Templates**: Emails HTML personalizados
 - **SMTP**: Configuración segura con Gmail
 - **Notificaciones**: Confirmaciones de registro y pre-inscripción
 
-## 🐛 Debugging y Testing
+##  Debugging y Testing
 
 El proyecto incluye varios archivos de prueba:
 - `test_*.php`: Archivos de prueba para funcionalidades específicas
 - `debug_*.php`: Herramientas de debugging
 - `verificar_*.php`: Scripts de verificación de datos
 
-## 📈 Reportes y Estadísticas
+##  Reportes y Estadísticas
 
 - **Dashboard Admin**: Métricas generales del sistema
 - **Reportes de Pre-inscripciones**: Análisis detallado
 - **Estadísticas de Colegios**: Información de cupos y demanda
 
-## 🔄 Mantenimiento
+##  Mantenimiento
 
 ### Backups
 - Realizar backups regulares de la base de datos
@@ -211,17 +211,17 @@ El proyecto incluye varios archivos de prueba:
 - Revisar logs de errores regularmente
 - Monitorear el rendimiento del sistema
 
-## 📞 Soporte
+##  Soporte
 
 - **Email**: educasincelejo@gmail.com
-- **Teléfono**: (+57) 3204954189
+- **Teléfono**: (+57) 3003564420
 - **Ubicación**: Sincelejo, Sucre
 
-## 📄 Licencia
+##  Licencia
 
 Este proyecto es propiedad de Educa Sincelejo. Todos los derechos reservados.
 
-## 🤝 Contribuciones
+##  Contribuciones
 
 Para contribuir al proyecto:
 1. Fork del repositorio
